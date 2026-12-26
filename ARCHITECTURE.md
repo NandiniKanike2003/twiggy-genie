@@ -22,3 +22,22 @@ Ordering always needs a yes.
 Genie searched for "Jain" as a cuisine and found nothing. The first fix (a tool description saying not to)
 made it believe it could not serve Jain requests. A second instruction, that results already satisfy the profile,
 made the three Jain and gluten-free intents pass.
+
+## Data model
+| Table | Columns |
+|---|---|
+| users | id, email, password hash, profile (JSON) |
+| tokens | token hash, user_id |
+| carts | user_id, dish_id, qty |
+| confirmations | id, user_id, cart snapshot, expires, used |
+| orders | id, user_id, snapshot, placed time, cancelled |
+
+Restaurants and dishes are loaded from `data/*.json` into memory.
+
+## Trade-offs
+| Choice | Gain | Cost |
+|---|---|---|
+| SQLite | No database account | Data lost on restart |
+| One service | One deploy | Commerce logic is not a separate API |
+| Plain HTML page | Small and quick | No streaming |
+| Order status from elapsed time | No background worker | Simple simulation only |

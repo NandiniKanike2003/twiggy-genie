@@ -45,3 +45,27 @@ Refusal intents are only checked for a reply and no violation.
 - The live app sets `ENFORCE_HOURS=0` so it can be tested at any time. `is_open: false` is still enforced.
 - SQLite: users, tokens and orders are lost when the free instance restarts. Get a new token if you see 401.
 - Chat history is held in memory. Replies are not streamed. No preference memory or pushed order tracking.
+
+## Setup variables
+See `.env.example`. The app reads variables from the shell or host settings; it does not load a `.env` file itself.
+
+## Test login (web app)
+`demo@twiggy.test` / `demo-pass-123` (veg, peanut allergy, Hyderabad). Press **Log in**. It is a shared demo account.
+
+## Feature status
+| Item | Status |
+|---|---|
+| Sign up, log in, per-user profile | Done. No address field in the web form |
+| Search, menus, cart, order simulator, closed restaurants | Done as Python logic exposed over MCP; no separate REST commerce API |
+| MCP server, 8 tools, confirmation id | Done. Tested with the Python MCP SDK client |
+| Genie chat, cart panel, tool trace, yes before ordering | Done. Multi-turn edits not separately tested |
+| Guardrails in code | Done. 3 unit tests; injection is handled by never returning descriptions |
+| Evals | Done, 25 intents |
+| Streaming, preference memory, pushed tracking, bonus features | Not done |
+
+## AI usage log
+| Who | What |
+|---|---|
+| Claude (Anthropic) | Wrote the code, tests, eval script and documentation, and diagnosed errors and eval failures |
+| Me | Set up accounts, ran tests and evals on my laptop, reported errors, uploaded to GitHub, deployed on Render |
+| Gemini (at runtime) | The model behind the Genie chat |
