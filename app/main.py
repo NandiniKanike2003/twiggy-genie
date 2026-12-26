@@ -82,6 +82,11 @@ def endpoint(fn):
             return JSONResponse({"error": str(e)}, 400)
     return handler
 
+try:  # demo login, recreated on every restart because free hosting wipes SQLite
+    core.signup("demo@twiggy.test", "demo-pass-123", {"city": "Hyderabad", "diet": "veg", "allergens": ["peanut"], "budget": 500})
+except core.Refused:
+    pass
+
 inner = mcp.streamable_http_app()
 for path, fn in [
     ("/api/eval/token", lambda b: core.signup(f"eval-{secrets.token_hex(8)}@test.local", secrets.token_urlsafe(16), b)),
